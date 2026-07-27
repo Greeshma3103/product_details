@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main()
+{
+    int salary;
+    int credit_score;
+    int age;
+
+    printf("Enter salary: ");
+    scanf("%d", &salary);
+    printf("Enter credit score: ");
+    scanf("%d", &credit_score);
+    printf("Enter age: ");
+    scanf("%d", &age);
+
+    if (salary >= 30000 && credit_score >= 750 && age >= 21)
+    {
+        printf("Loan Approved.\n");
+    }
+    else
+    {
+        printf("Loan Rejected.\n");
+    }
+
+    return 0;
+}
