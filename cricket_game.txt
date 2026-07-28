@@ -1,0 +1,136 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+    int choice;
+    int user, computer;
+    int userScore = 0, computerScore = 0, target;
+
+    srand(time(0));
+
+    printf("===== HAND CRICKET GAME =====\n");
+    printf("1. Bat First\n");
+    printf("2. Bowl First\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            printf("\nYou chose to Bat First\n");
+
+            // User Batting
+            while (1)
+            {
+                printf("Enter runs (1-6): ");
+                scanf("%d", &user);
+
+                computer = rand() % 6 + 1;
+                printf("Computer: %d\n", computer);
+
+                if (user == computer)
+                {
+                    printf("You are OUT!\n");
+                    break;
+                }
+
+                userScore += user;
+                printf("Your Score = %d\n", userScore);
+            }
+
+            target = userScore + 1;
+            printf("\nTarget for Computer = %d\n", target);
+
+            // Computer Batting
+            while (computerScore < target)
+            {
+                printf("Enter bowl (1-6): ");
+                scanf("%d", &user);
+
+                computer = rand() % 6 + 1;
+                printf("Computer scored: %d\n", computer);
+
+                if (user == computer)
+                {
+                    printf("Computer is OUT!\n");
+                    break;
+                }
+
+                computerScore += computer;
+                printf("Computer Score = %d\n", computerScore);
+            }
+            break;
+
+        case 2:
+            printf("\nYou chose to Bowl First\n");
+
+            // Computer Batting
+            while (1)
+            {
+                printf("Enter bowl (1-6): ");
+                scanf("%d", &user);
+
+                computer = rand() % 6 + 1;
+                printf("Computer scored: %d\n", computer);
+
+                if (user == computer)
+                {
+                    printf("Computer is OUT!\n");
+                    break;
+                }
+
+                computerScore += computer;
+                printf("Computer Score = %d\n", computerScore);
+            }
+
+            target = computerScore + 1;
+            printf("\nYour Target = %d\n", target);
+
+            // User Batting
+            while (userScore < target)
+            {
+                printf("Enter runs (1-6): ");
+                scanf("%d", &user);
+
+                computer = rand() % 6 + 1;
+                printf("Computer: %d\n", computer);
+
+                if (user == computer)
+                {
+                    printf("You are OUT!\n");
+                    break;
+                }
+
+                userScore += user;
+                printf("Your Score = %d\n", userScore);
+            }
+            break;
+
+        default:
+            printf("Invalid Choice!\n");
+            return 0;
+    }
+
+    printf("\n===== RESULT =====\n");
+    printf("Your Score = %d\n", userScore);
+    printf("Computer Score = %d\n", computerScore);
+
+    switch (userScore > computerScore ? 1 : (userScore < computerScore ? 2 : 3))
+    {
+        case 1:
+            printf("You Win!\n");
+            break;
+
+        case 2:
+            printf("Computer Wins!\n");
+            break;
+
+        case 3:
+            printf("Match Draw!\n");
+            break;
+    }
+
+    return 0;
+}
