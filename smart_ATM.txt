@@ -1,0 +1,145 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+   int c_toss, p_toss;
+   int c_choice, p_choice;
+   int batting;
+   int c_score = 0, p_score = 0;
+   int target = 0;
+   
+   srand(time(NULL));
+   //toss
+   c_toss = (rand()%6) + 1;
+   printf("enter your toss(1-6):");
+   scanf("%d", &p_toss);
+   printf("computer toss: %d", c_toss);
+   int sum = p_toss + c_toss;
+   if(sum % 2 == 0){
+       batting = 1;
+       printf("\nplayer is batting....\n");
+   }
+   else {
+       batting = 0;
+       printf("\ncomputer is batting....\n");
+   }
+   //first innings
+       if(batting) {
+           while(1) {
+     printf("enter your choice(1-6): ");
+       
+        scanf("%d", &p_choice);
+        
+        c_choice = (rand()%6)+1;
+        
+        printf("computer choice: %d", c_choice);
+        
+        if(c_choice == p_choice) {
+      
+        printf("out!!\n");
+        
+        break;
+     }
+     p_score += p_choice;
+      
+       printf("\nplayer score: %d\n", p_score);
+       target = p_score;
+    }
+   }
+   else {
+   while(1) {
+     printf("enter your choice(1-6): ");
+       
+        scanf("%d", &p_choice);
+        
+        c_choice = (rand()%6)+1;
+        
+        printf("computer choice: %d", c_choice);
+        
+        if(c_choice == p_choice) {
+      
+        printf("\nout!!\n");
+        
+        break;
+     }
+     c_score += c_choice;
+      
+       printf("\ncomputer score: %d\n", c_score);
+       target = c_score;
+    }
+   }
+
+    if(!batting) {
+           while(1) {
+     printf("enter your choice(1-6): ");
+       
+        scanf("%d", &p_choice);
+        
+        c_choice = (rand()%6)+1;
+        
+        printf("computer choice: %d", c_choice);
+        
+        if(c_choice == p_choice) {
+      
+        printf("\nout!!\n");
+        
+        break;
+     }
+     else {
+     
+     p_score += p_choice;
+      
+       printf("\nplayer score: %d\n", p_score);
+    }
+    
+    if(p_score > target) {
+        printf("\nstop\n");
+        printf("player won the match!!!: %d", p_score);
+        break;
+        
+    }
+    }
+   
+    }
+   else {
+   while(1) {
+     printf("enter your choice(1-6): ");
+       
+        scanf("%d", &p_choice);
+        
+        c_choice = (rand()%6)+1;
+        
+        printf("computer choice: %d", c_choice);
+        
+        if(c_choice == p_choice) {
+      
+        printf("\nout!!\n");
+        
+        break;
+     }
+     else {
+     c_score += c_choice;
+      
+       printf("\ncomputer score: %d\n", c_score);
+    }
+    if(c_score > target) {
+        printf("\nstop\n");
+        printf("computer won the match!!!: %d", c_score);
+        break;
+        
+   }
+   }
+   }
+
+    if(p_score > c_score) {
+        printf("player won the match!!!: %d", p_score);
+    }
+    else {
+         printf("computer won the match!!!: %d", c_score);
+    }
+
+
+    return 0;
+}
